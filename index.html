@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>基础认知力训练营 · 课程说明会</title>
+<link rel="icon" href="brand.svg">
+<style>
+*{box-sizing:border-box}
+html,body{background:#000;color:white;margin:0;height:100%}
+main{height:100%;height:100dvh;display:grid;place-items:center;position:relative}
+video{object-fit:contain;display:block;width:100%;height:100%;min-height:0;position:absolute;inset:0}
+a{position:relative;font:16px/1.6 system-ui,sans-serif;color:white;padding:16px}
+</style>
+</head>
+<body>
+<main>
+<video controls playsinline webkit-playsinline preload="metadata" aria-label="基础认知力训练营课程说明会" poster="media/poster.jpg" src="media/course.mp4"></video>
+<a hidden href="media/course.mp4">直接打开视频</a>
+</main>
+<script>
+const film=document.querySelector('video');
+const pos=Number(new URLSearchParams(location.search).get('t'));
+if(Number.isFinite(pos)&&pos>0&&pos<334.44){
+ film.removeAttribute('poster');
+ if(film.readyState)film.currentTime=pos;
+ else film.addEventListener('loadedmetadata',()=>{film.currentTime=pos},{once:true});
+}
+function fallback(){document.querySelector('a').hidden=false}
+if(film.error)fallback();
+film.addEventListener('error',fallback);
+</script>
+</body>
+</html>
