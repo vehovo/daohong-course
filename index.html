@@ -3,24 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="基础认知力训练营课程说明会视频页，介绍课程内容与学习安排，供家长和学员观看了解。">
 <title>基础认知力训练营 · 课程说明会</title>
 <link rel="icon" href="brand.svg">
 <style>
 *{box-sizing:border-box}
-html,body{background:#000;color:white;margin:0;height:100%}
-main{height:100%;height:100dvh;display:grid;place-items:center;position:relative}
-video{object-fit:contain;display:block;width:100%;height:100%;min-height:0;position:absolute;inset:0}
-a{position:relative;font:16px/1.6 system-ui,sans-serif;color:white;padding:16px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#222;background:#fff;line-height:1.7}
+header{padding:20px 16px 8px;text-align:center}
+header h1{font-size:22px;margin:0 0 6px}
+header p{margin:0;color:#666;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:12px 16px 24px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px}
+section{margin-top:20px}
+section h2{font-size:17px;margin:0 0 8px}
+section p{margin:0 0 10px;font-size:15px;color:#333}
+footer{border-top:1px solid #eee;padding:16px;text-align:center;color:#999;font-size:13px}
 </style>
 </head>
 <body>
+<header>
+<h1>基础认知力训练营</h1>
+<p>课程说明会</p>
+</header>
 <main>
 <video controls playsinline webkit-playsinline preload="metadata" aria-label="基础认知力训练营课程说明会" poster="media/poster.jpg" src="media/course.mp4"></video>
-<a hidden href="media/course.mp4">直接打开视频</a>
+<section>
+<h2>课程说明</h2>
+<p>本页面为基础认知力训练营的课程说明会视频，供家长和学员观看了解课程内容。</p>
+<p>视频中介绍训练营的课程安排与学习内容。如需进一步了解报名与上课安排，请联系课程负责老师咨询。</p>
+</section>
 </main>
+<footer>基础认知力训练营 · 课程说明会</footer>
 <script>
 const film=document.querySelector('video');
 const pos=Number(new URLSearchParams(location.search).get('t'));
@@ -29,9 +43,6 @@ if(Number.isFinite(pos)&&pos>0&&pos<334.44){
  if(film.readyState)film.currentTime=pos;
  else film.addEventListener('loadedmetadata',()=>{film.currentTime=pos},{once:true});
 }
-function fallback(){document.querySelector('a').hidden=false}
-if(film.error)fallback();
-film.addEventListener('error',fallback);
 </script>
 </body>
 </html>
